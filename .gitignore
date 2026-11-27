@@ -1,0 +1,7 @@
+# ペルソナメモリは各インスタンスのローカル状態であり、決してコミットしない。
+# （他のユーザーがまっさらな状態から使えるようにするため／プライバシー保護）
+**/persona-memory/
+**/persona_memory/
+**/persona-memories/
+**/personas/*/memory/
+**/personas/*/MEMORY.md

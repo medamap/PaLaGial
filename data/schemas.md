@@ -348,3 +348,9 @@ relations:
 ```
 
 - 初期値の生成： affection は 50 を基点に、ペルソナのプロフィール（性格・年齢枠）とお嬢のパラメータ（善悪・元気・自立）の相性で ±20 の範囲で決め、理由を添えて記録する。loyalty も同様に初期決定する。好感度・忠誠度が低くても命令への服従は変わらない（効くのは口調・積極性・距離感）。
+
+## 21. ワーカーペルソナ（F30）
+
+- `data/personas.yaml` のワーカーペルソナの形式： 使用人ペルソナと同じ項目（id／class／name／reading／rare／gender／age_bracket／speech_ending／address_to_ojou／personality／behavior／profile）を持ち、`class` は `white` または `blue`。`profile.appearance` は未設定（欠落を許す）。
+- アサインの記録： プロジェクト定義（SPEC の projects/<id>.yaml）の `staff` に、ペルソナ ID とともに適性タグと割り当て理由を記録する。ワーカーペルソナが監督下に入る場合は、上司（監督者）のペルソナもあわせて記録する。
+- ペルソナメモリの置き場と遮断： ペルソナメモリはインスタンスのローカルに置き、リポジトリには含めない。`.gitignore` で `**/persona-memory/`、`**/persona_memory/`、`**/persona-memories/`、`**/personas/*/memory/`、`**/personas/*/MEMORY.md` を遮断する。
