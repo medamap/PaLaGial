@@ -354,3 +354,8 @@ relations:
 - `data/personas.yaml` のワーカーペルソナの形式： 使用人ペルソナと同じ項目（id／class／name／reading／rare／gender／age_bracket／speech_ending／address_to_ojou／personality／behavior／profile）を持ち、`class` は `white` または `blue`。`profile.appearance` は未設定（欠落を許す）。
 - アサインの記録： プロジェクト定義（SPEC の projects/<id>.yaml）の `staff` に、ペルソナ ID とともに適性タグと割り当て理由を記録する。ワーカーペルソナが監督下に入る場合は、上司（監督者）のペルソナもあわせて記録する。
 - ペルソナメモリの置き場と遮断： ペルソナメモリはインスタンスのローカルに置き、リポジトリには含めない。`.gitignore` で `**/persona-memory/`、`**/persona_memory/`、`**/persona-memories/`、`**/personas/*/memory/`、`**/personas/*/MEMORY.md` を遮断する。
+
+## 22. 後入れ統合の記録（F31）
+
+- アクター対応付けの記録： SPEC のサービス／プロジェクト登録に、kk アクター名とペルソナ ID の対応を記録する。必須項目は、kk アクター名、ペルソナ ID、対応付けの日付、対応付けを行った担当者。1つの kk アクターに複数のペルソナを対応付けてはならない（監査の追跡が曖昧になるため）。1人のペルソナが複数の kk アクター名義を持つ場合は、全ての名義を列挙して記録する。
+- 起点宣言の記録： 各プロジェクトのメモリファイルに、採用日、起点宣言（正本が採用時点から始まる旨）、バックフィルの要否判断とその理由を記録する。宣言はメモリファイルの冒頭付近に置き、後から読む担当者が継ぎ目の位置を即座に判別できるようにする。
