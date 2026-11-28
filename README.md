@@ -1,6 +1,7 @@
 # PaLaGial
 
 AIタスクエージェント用プロジェクト管理システム「AIに優しいギャル」
+（English edition: [README_en.md](README_en.md)）
 
 ![AIに優しいギャル パッケージ表面](docs/images/00-cover.jpg)
 
