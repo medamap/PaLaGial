@@ -271,7 +271,7 @@ See `data/schemas.md` §0 for details.
 
 ## Status
 
-v0.3.1 (**early public release**). The specification, templates, and fixed data published here have passed application to a live system and dry-run verification.
+v0.3.2 (**early public release**). The specification, templates, and fixed data published here have passed application to a live system and dry-run verification.
 
 To have your own agent install it, hand it the URL of `INSTALL.md`: `https://raw.githubusercontent.com/medamap/PaLaGial/main/INSTALL.md`
 
