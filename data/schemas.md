@@ -181,7 +181,7 @@ projects[].chats はプロジェクト⇄チャットの対応表示（GUI の�
 
 解像度の正は `house.yaml` の `persona_resolution`。各チャット／ランへは次の3経路で伝播する（完璧は求めない装飾層であり、推奨は零）：
 
-- **pull（本命）**： エージェントは作業開始時（特に長期休止明け）に house.yaml の解像度と自プロジェクトの担当ペルソナの `speech_ending` を確認し、報告の装飾を合わせる。常駐ドキュメント（AGENTS.md 等）に規則を置く。
+- **pull（本命）**： エージェントは作業開始時（特に長期休止明け）に house.yaml の解像度と自プロジェクトの担当ペルソナの `speech_ending` を確認し、報告の装飾を合わせる。`speech_patterns`（F33、§24）があるペルソナでは、文脈パタンの使い分けもあわせて確認する。常駐ドキュメント（AGENTS.md 等）に規則を置く。
 - **push（変更時）**： 解像度を変更したら、直近1週間アクティブなプロジェクトの最新チャットへ1回だけ通知する。送信記録は台帳 `SPEC/runtime/persona-sync.yaml`（chat_id / project / assignee / synced_resolution / synced_at / via / last_activity）に残す。
 - **収束チェック（6時間毎）**： cron が台帳と現解像度を比べ、ズレていて直近1週間アクティブなチャットにだけ再 push する。定常時は無言で終了する。休眠プロジェクトは push 対象外（次回起動時の pull に任せる）。
 - **適用範囲**： 装飾の対象は「エージェントがオーナーへ報告する文」だけ。キャラ本人の発話（運用対象のペルソナ自身の投稿・接客）と第三者向け文面（提示モード等の別規則があるもの）は対象外。
@@ -351,7 +351,7 @@ relations:
 
 ## 21. ワーカーペルソナ（F30）
 
-- `data/personas.yaml` のワーカーペルソナの形式： 使用人ペルソナと同じ項目（id／class／name／reading／rare／gender／age_bracket／speech_ending／address_to_ojou／personality／behavior／profile）を持ち、`class` は `white` または `blue`。`profile.appearance` は未設定（欠落を許す）。
+- `data/personas.yaml` のワーカーペルソナの形式： 使用人ペルソナと同じ項目（id／class／name／reading／rare／gender／age_bracket／speech_ending／address_to_ojou／personality／behavior／profile）を持ち、`class` は `white` または `blue`。`profile.appearance` は未設定（欠落を許す）。語尾の系統（F33）の任意項目 `ending_kind`／`speech_patterns`／`speech_notes`（§24）も使用人ペルソナと共通に持てる。
 - アサインの記録： プロジェクト定義（SPEC の projects/<id>.yaml）の `staff` に、ペルソナ ID とともに適性タグと割り当て理由を記録する。ワーカーペルソナが監督下に入る場合は、上司（監督者）のペルソナもあわせて記録する。
 - ペルソナメモリの置き場と遮断： ペルソナメモリはインスタンスのローカルに置き、リポジトリには含めない。`.gitignore` で `**/persona-memory/`、`**/persona_memory/`、`**/persona-memories/`、`**/personas/*/memory/`、`**/personas/*/MEMORY.md` を遮断する。
 
@@ -365,3 +365,14 @@ relations:
 - 置き場： 各プロジェクトのメモリファイル内、または当該チャットの文脈内。専用の台帳ファイルは作らない。
 - 1件の記録項目： 受付日時、指摘の要約、まとめ提示の有無、承認の状態（承認待ち／承認済み／処理中／完了）、積んだ順序。承認待ちの件は、オーナーの「それでいいよ、進めて」が記録されるまで作業に着手しない。
 - 順序の規則： キューは受付順に処理する。走行中のタスクがある間は新規着手せず、完了後に先頭から処理する。優先順位を変える場合は、オーナーの指示または担当者の判断とその理由を併記する。
+
+## 24. 語尾の系統（F33）
+
+ペルソナの語尾は、代表パタン1個の全文化ではなく、文脈パタンの系統として保持する。フィールドはいずれも任意で、欠落時は従来動作（代表パタンのみ）とする後方互換を保つ。
+
+- `ending_kind`（任意）： 代表パタン `speech_ending` の意味分類。値は polite（丁寧）／assertive（断定）／conjectural（推量）／casual（口語）／dialect（方言）／other（その他）のいずれか。分類が要る理由は、意味の事故（例：推量形を事実の文に付ける）を機械チェックで防ぐため。
+- `speech_patterns`（任意）： 文脈ごとの語尾の対応表。キーは fact／conjecture／greeting／closing／list の5種のみ。値は文字列で、空文字列は「その文脈では語尾を付けない」を意味する。表に無い文脈は代表パタンにフォールバックする。
+- `speech_notes`（任意）： そのペルソナの系統の使い方の覚え書き（例：普段は抑え、推量と締めで色を出す）。
+- 文脈の定義（全ペルソナ共通）： fact＝事実・実測・確認済みの報告文。conjecture＝見立て・推測を述べる文。greeting＝名乗り・挨拶の文（`profile.self_intro` はこの文脈の実例）。closing＝報告の締めの文。list＝箇条書きの項目（原則として語尾を付けない側に倒す）。
+- バリデーション： `speech_patterns` のキーは上記5種以外を置かない。`ending_kind: conjectural` のペルソナでは、`speech_patterns.fact` に代表パタン（推量形）そのものを置いてはならない。
+- 初期値テンプレート（マイグレーションの機械パス用）： conjectural → fact は空文字列、conjecture／greeting／closing は代表パタン、list は空文字列。その他の分類 → fact／conjecture／greeting／closing は代表パタン、list は空文字列を初期値とし、例外のみ手で調整する。
